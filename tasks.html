@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TaskFlow - Manage all your tasks, filter by priority and status, and search in real-time.">
+    <title>My Tasks - TaskFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="sidebar-logo">
+                    <div class="sidebar-logo-icon">⚡</div>
+                    <span>TaskFlow</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+                <a href="tasks.html" class="nav-item active">📋 My Tasks</a>
+                <a href="create-task.html" class="nav-item">➕ Create Task</a>
+                <a href="profile.html" class="nav-item">👤 Profile</a>
+                <a href="settings.html" class="nav-item">⚙️ Settings</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item logout-btn" style="color: var(--danger);">🚪 Logout</a>
+            </div>
+        </aside>
+
+        <!-- Sidebar Mobile Drawer Overlay -->
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+        <!-- Main Content Area -->
+        <div class="main-wrapper">
+            <!-- Topbar Header -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" id="menuToggleBtn" class="menu-toggle-btn" aria-label="Toggle menu">☰</button>
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="taskSearchInput" class="search-input" placeholder="Search tasks...">
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button type="button" id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Theme">🌙</button>
+                    <div class="user-profile-badge">
+                        <div class="avatar">U</div>
+                        <div class="user-info">
+                            <span class="user-name">User</span>
+                            <span class="user-email">user@example.com</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content Body -->
+            <main class="content-body">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                    <div>
+                        <h2>My Tasks</h2>
+                        <p style="font-size: 0.9rem;">Organize, filter, and track all your tasks</p>
+                    </div>
+                    <a href="create-task.html" class="btn btn-primary">+ Create New Task</a>
+                </div>
+
+                <!-- Filters & Controls Bar -->
+                <section class="tasks-toolbar">
+                    <!-- Status Filter Pills -->
+                    <div class="filter-pills" role="tablist">
+                        <button type="button" class="pill-btn active" data-status="all">All Tasks</button>
+                        <button type="button" class="pill-btn" data-status="active">Active</button>
+                        <button type="button" class="pill-btn" data-status="completed">Completed</button>
+                    </div>
+
+                    <!-- Dropdown Filters & Sorting -->
+                    <div class="filter-selects">
+                        <select id="priorityFilter" class="form-select" style="padding: 0.4rem 0.85rem; font-size: 0.85rem;">
+                            <option value="all">All Priorities</option>
+                            <option value="High">High Priority</option>
+                            <option value="Medium">Medium Priority</option>
+                            <option value="Low">Low Priority</option>
+                        </select>
+
+                        <select id="categoryFilter" class="form-select" style="padding: 0.4rem 0.85rem; font-size: 0.85rem;">
+                            <option value="all">All Categories</option>
+                            <option value="Work">Work</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Study">Study</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <select id="sortBy" class="form-select" style="padding: 0.4rem 0.85rem; font-size: 0.85rem;">
+                            <option value="newest">Sort: Newest</option>
+                            <option value="oldest">Sort: Oldest</option>
+                            <option value="priority">Sort: Priority</option>
+                            <option value="dueDate">Sort: Due Date</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- Task List Cards Grid -->
+                <section id="tasksListContainer" class="task-grid">
+                    <!-- Injected dynamically via tasks.js -->
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/tasks.js"></script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TaskFlow - Organize your tasks and simplify your life with our modern productivity application.">
+    <title>TaskFlow - Organize Your Tasks. Simplify Your Life.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        /* Landing Page Specific Inline Accents */
+        .landing-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .landing-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .landing-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .hero-section {
+            padding: 5rem 1.5rem 4rem 1.5rem;
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 3.25rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.25rem;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.25rem;
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.75rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem 5rem 1.5rem;
+        }
+
+        .feature-card {
+            text-align: left;
+            padding: 2rem;
+        }
+
+        .feature-icon {
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .steps-section {
+            background-color: var(--bg-surface);
+            padding: 4rem 1.5rem;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-primary);
+            color: #ffffff;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.25rem;
+            margin: 0 auto 1.25rem auto;
+        }
+
+        .cta-banner {
+            padding: 5rem 1.5rem;
+            text-align: center;
+            background: var(--gradient-hero);
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .cta-banner h2 {
+            color: #ffffff;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .landing-footer {
+            background-color: var(--bg-sidebar);
+            color: var(--text-sidebar);
+            padding: 3rem 1.5rem 1.5rem 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="landing-header">
+        <nav class="landing-nav">
+            <a href="index.html" class="landing-logo">
+                <div class="auth-logo-icon">⚡</div>
+                <span>TaskFlow</span>
+            </a>
+            <ul class="landing-nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="login.html" class="btn btn-secondary btn-sm">Login</a></li>
+                <li><a href="register.html" class="btn btn-primary btn-sm">Get Started</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <h1 class="hero-title">Organize Your Tasks.<br>Simplify Your Life.</h1>
+        <p class="hero-desc">TaskFlow helps high-achieving professionals and teams manage daily tasks efficiently, stay focused, and achieve their goals seamlessly.</p>
+        <div class="hero-cta">
+            <a href="register.html" class="btn btn-primary btn-lg">Get Started Free</a>
+            <a href="login.html" class="btn btn-secondary btn-lg">Existing User Login</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" style="padding-top: 3rem;">
+        <h2 class="section-title">Why Choose TaskFlow?</h2>
+        <p class="section-subtitle">Everything you need to master your daily workflow in one clean app.</p>
+        <div class="features-grid">
+            <div class="card feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Easy Task Management</h3>
+                <p>Create, organize, priority-tag, and schedule your tasks effortlessly with zero clutter.</p>
+            </div>
+            <div class="card feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3>Smart Organization</h3>
+                <p>Filter by status, search in real-time, and categorize tasks by Work, Study, or Personal priorities.</p>
+            </div>
+            <div class="card feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Progress Tracking</h3>
+                <p>Monitor your daily completion rates, track pending items, and visualize your productivity statistics.</p>
+            </div>
+            <div class="card feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Persistent Storage</h3>
+                <p>Your tasks and preference settings are safely preserved directly in your browser's local storage.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="steps-section">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">3 simple steps to get things done every single day.</p>
+        <div class="steps-grid">
+            <div class="card step-card">
+                <div class="step-number">1</div>
+                <h3>Create Your Task</h3>
+                <p>Add task titles, descriptions, due dates, categories, and priority levels.</p>
+            </div>
+            <div class="card step-card">
+                <div class="step-number">2</div>
+                <h3>Organize & Execute</h3>
+                <p>Use filters and search to focus on High Priority and active pending tasks.</p>
+            </div>
+            <div class="card step-card">
+                <div class="step-number">3</div>
+                <h3>Track Progress</h3>
+                <p>Mark tasks complete and watch your daily completion rate hit 100%.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-banner">
+        <h2>Ready to get things done?</h2>
+        <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 2rem;">Join thousands of users organizing their day with TaskFlow.</p>
+        <a href="register.html" class="btn btn-primary btn-lg" style="background: #ffffff; color: var(--primary);">Start Managing Tasks Now</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        <div class="footer-container">
+            <div>
+                <div class="landing-logo" style="color: #ffffff; margin-bottom: 0.75rem;">
+                    <div class="auth-logo-icon">⚡</div>
+                    <span>TaskFlow</span>
+                </div>
+                <p style="color: var(--text-sidebar); max-width: 300px; font-size: 0.85rem;">Organize your daily tasks, boost focus, and achieve your goals with ease.</p>
+            </div>
+            <div>
+                <h4 style="color: #ffffff; margin-bottom: 0.75rem;">Quick Links</h4>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem;">
+                    <li><a href="index.html" style="color: var(--text-sidebar);">Home</a></li>
+                    <li><a href="login.html" style="color: var(--text-sidebar);">Login</a></li>
+                    <li><a href="register.html" style="color: var(--text-sidebar);">Register</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 TaskFlow Inc. Built with HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

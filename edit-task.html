@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Edit task details in TaskFlow.">
+    <title>Edit Task - TaskFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="sidebar-logo">
+                    <div class="sidebar-logo-icon">⚡</div>
+                    <span>TaskFlow</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+                <a href="tasks.html" class="nav-item active">📋 My Tasks</a>
+                <a href="create-task.html" class="nav-item">➕ Create Task</a>
+                <a href="profile.html" class="nav-item">👤 Profile</a>
+                <a href="settings.html" class="nav-item">⚙️ Settings</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item logout-btn" style="color: var(--danger);">🚪 Logout</a>
+            </div>
+        </aside>
+
+        <!-- Sidebar Mobile Drawer Overlay -->
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+        <!-- Main Content Area -->
+        <div class="main-wrapper">
+            <!-- Topbar Header -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" id="menuToggleBtn" class="menu-toggle-btn" aria-label="Toggle menu">☰</button>
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" class="search-input" placeholder="Search tasks..." onclick="window.location.href='tasks.html'">
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button type="button" id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Theme">🌙</button>
+                    <div class="user-profile-badge">
+                        <div class="avatar">U</div>
+                        <div class="user-info">
+                            <span class="user-name">User</span>
+                            <span class="user-email">user@example.com</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content Body -->
+            <main class="content-body">
+                <div style="max-width: 680px; margin: 0 auto;">
+                    <div style="margin-bottom: 1.5rem;">
+                        <h2>Edit Task</h2>
+                        <p style="font-size: 0.9rem;">Modify your task details and update progress.</p>
+                    </div>
+
+                    <div class="card">
+                        <form id="editTaskForm" novalidate>
+                            <!-- Task Title -->
+                            <div class="form-group">
+                                <label for="editTitle" class="form-label">Task Title *</label>
+                                <input type="text" id="editTitle" class="form-control" maxlength="150" required>
+                                <span id="editTitleError" class="error-text"></span>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="form-group">
+                                <label for="editDesc" class="form-label">Description</label>
+                                <textarea id="editDesc" class="form-control"></textarea>
+                            </div>
+
+                            <!-- Grid Row: Due Date, Priority, Category -->
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem;">
+                                <!-- Due Date -->
+                                <div class="form-group">
+                                    <label for="editDueDate" class="form-label">Due Date</label>
+                                    <input type="date" id="editDueDate" class="form-control">
+                                </div>
+
+                                <!-- Priority -->
+                                <div class="form-group">
+                                    <label for="editPriority" class="form-label">Priority Level</label>
+                                    <select id="editPriority" class="form-select">
+                                        <option value="Low">Low Priority</option>
+                                        <option value="Medium">Medium Priority</option>
+                                        <option value="High">High Priority</option>
+                                    </select>
+                                </div>
+
+                                <!-- Category -->
+                                <div class="form-group">
+                                    <label for="editCategory" class="form-label">Category</label>
+                                    <select id="editCategory" class="form-select">
+                                        <option value="Personal">Personal</option>
+                                        <option value="Work">Work</option>
+                                        <option value="Study">Study</option>
+                                        <option value="Shopping">Shopping</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Status Toggle -->
+                            <div class="form-group" style="margin-top: 0.5rem; margin-bottom: 1.5rem;">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="editCompleted">
+                                    <span>Mark Task as Completed</span>
+                                </label>
+                            </div>
+
+                            <!-- Submit Buttons -->
+                            <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                                <a href="tasks.html" class="btn btn-secondary">Cancel</a>
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = requireAuth();
+            if (!user) return;
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const taskId = Number(urlParams.get('id'));
+
+            let tasks = getTasks();
+            const task = tasks.find(t => t.id === taskId);
+
+            if (!task) {
+                alert('Task not found.');
+                window.location.href = 'tasks.html';
+                return;
+            }
+
+            // Populate form fields
+            document.getElementById('editTitle').value = task.title;
+            document.getElementById('editDesc').value = task.description || '';
+            document.getElementById('editDueDate').value = task.dueDate || '';
+            document.getElementById('editPriority').value = task.priority || 'Medium';
+            document.getElementById('editCategory').value = task.category || 'Personal';
+            document.getElementById('editCompleted').checked = task.completed;
+
+            // Submit handler
+            const form = document.getElementById('editTaskForm');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const newTitle = document.getElementById('editTitle').value.trim();
+                const titleError = document.getElementById('editTitleError');
+
+                if (!newTitle) {
+                    titleError.textContent = 'Please enter a task title.';
+                    return;
+                }
+
+                titleError.textContent = '';
+
+                // Update task
+                task.title = newTitle;
+                task.description = document.getElementById('editDesc').value.trim();
+                task.dueDate = document.getElementById('editDueDate').value;
+                task.priority = document.getElementById('editPriority').value;
+                task.category = document.getElementById('editCategory').value;
+                task.completed = document.getElementById('editCompleted').checked;
+
+                saveTasks(tasks);
+                window.location.href = 'tasks.html';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="User Profile - View account details and task statistics.">
+    <title>Profile - TaskFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="sidebar-logo">
+                    <div class="sidebar-logo-icon">⚡</div>
+                    <span>TaskFlow</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+                <a href="tasks.html" class="nav-item">📋 My Tasks</a>
+                <a href="create-task.html" class="nav-item">➕ Create Task</a>
+                <a href="profile.html" class="nav-item active">👤 Profile</a>
+                <a href="settings.html" class="nav-item">⚙️ Settings</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item logout-btn" style="color: var(--danger);">🚪 Logout</a>
+            </div>
+        </aside>
+
+        <!-- Sidebar Mobile Drawer Overlay -->
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+        <!-- Main Content Area -->
+        <div class="main-wrapper">
+            <!-- Topbar Header -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" id="menuToggleBtn" class="menu-toggle-btn" aria-label="Toggle menu">☰</button>
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" class="search-input" placeholder="Search tasks..." onclick="window.location.href='tasks.html'">
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button type="button" id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Theme">🌙</button>
+                    <div class="user-profile-badge">
+                        <div class="avatar">U</div>
+                        <div class="user-info">
+                            <span class="user-name">User</span>
+                            <span class="user-email">user@example.com</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content Body -->
+            <main class="content-body">
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <div style="margin-bottom: 1.5rem;">
+                        <h2>User Profile</h2>
+                        <p style="font-size: 0.9rem;">Manage your personal account details and review activity metrics.</p>
+                    </div>
+
+                    <!-- Profile Header Card -->
+                    <div class="card" style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                        <div id="profileAvatar" class="avatar" style="width: 70px; height: 70px; font-size: 1.75rem;">U</div>
+                        <div style="flex: 1;">
+                            <h3 id="profileNameDisplay" style="font-size: 1.35rem; margin-bottom: 0.25rem;">User Name</h3>
+                            <p id="profileEmailDisplay" style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 0.25rem;">user@example.com</p>
+                            <span id="profileJoinDate" class="badge badge-category">Member since 2026</span>
+                        </div>
+                    </div>
+
+                    <!-- Task Activity Summary -->
+                    <div class="stats-grid" style="margin-bottom: 2rem;">
+                        <div class="card stat-card">
+                            <div class="stat-icon-wrapper stat-icon-total">📁</div>
+                            <div class="stat-details">
+                                <span id="profileTotalTasks" class="stat-number">0</span>
+                                <span class="stat-label-title">Total Tasks</span>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-icon-wrapper stat-icon-completed">✅</div>
+                            <div class="stat-details">
+                                <span id="profileCompletedTasks" class="stat-number">0</span>
+                                <span class="stat-label-title">Completed</span>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-icon-wrapper stat-icon-pending">⏳</div>
+                            <div class="stat-details">
+                                <span id="profilePendingTasks" class="stat-number">0</span>
+                                <span class="stat-label-title">Pending</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Edit Profile Form -->
+                    <div class="card">
+                        <h3 style="margin-bottom: 1.25rem;">Edit Profile Information</h3>
+                        <div id="profileSuccessMsg" style="display: none; padding: 0.75rem; background: var(--success-light); color: var(--success); border-radius: var(--radius-sm); margin-bottom: 1rem; font-size: 0.875rem;"></div>
+
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label for="editProfileName" class="form-label">Full Name</label>
+                                <input type="text" id="editProfileName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="editProfileEmail" class="form-label">Email Address</label>
+                                <input type="email" id="editProfileEmail" class="form-control" required>
+                            </div>
+                            <div style="display: flex; justify-content: flex-end; margin-top: 1.5rem;">
+                                <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

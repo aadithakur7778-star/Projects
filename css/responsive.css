@@ -1,0 +1,124 @@
+/* ==========================================
+   RESPONSIVE DESIGN BREAKPOINTS
+   (320px, 375px, 768px, 1024px, 1440px)
+   ========================================== */
+
+/* Mobile Drawer Overlay */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(3px);
+    z-index: 95;
+    opacity: 0;
+    transition: opacity var(--transition);
+}
+
+.sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/* Tablet & Mobile (<= 1024px) */
+@media (max-width: 1024px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -260px;
+        height: 100vh;
+        box-shadow: var(--shadow-lg);
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .menu-toggle-btn {
+        display: block;
+    }
+
+    .topbar {
+        padding: 0 1.25rem;
+    }
+
+    .content-body {
+        padding: 1.5rem;
+    }
+
+    .search-box {
+        width: 200px;
+    }
+}
+
+/* Mobile Devices (<= 768px) */
+@media (max-width: 768px) {
+    .topbar-right .user-info {
+        display: none;
+    }
+
+    .search-box {
+        display: none;
+    }
+
+    .tasks-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-pills {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .pill-btn {
+        flex: 1;
+        text-align: center;
+    }
+
+    .filter-selects {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .task-card-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .task-actions-group {
+        align-self: flex-end;
+        margin-top: 0.5rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Small Mobile (<= 480px) */
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-card {
+        padding: 1.75rem 1.25rem;
+    }
+
+    .content-body {
+        padding: 1rem;
+    }
+
+    .welcome-title {
+        font-size: 1.35rem;
+    }
+
+    .btn-lg {
+        padding: 0.75rem 1.25rem;
+        font-size: 0.95rem;
+    }
+}
