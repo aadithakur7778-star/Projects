@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # TaskFlow - Modern Multi-Page Productivity Web Application
 
 TaskFlow is a modern, responsive, multi-page SaaS task management application built using **HTML5**, **CSS3**, and **Vanilla JavaScript (ES6+)**. It features user registration/login session management, dashboard analytics, task status/priority filtering, real-time search, inline task creation & editing, light/dark theme persistence, and user profile management—all powered by browser `localStorage`.
@@ -77,3 +78,7 @@ c:/Users/MYC/OneDrive/Documents/Desktop/To-do-app/
 1. Connect to a REST API / Node.js backend with JWT authentication.
 2. Add drag-and-drop Kanban task board view.
 3. Export tasks to CSV / JSON files.
+=======
+# Projects
+These are my major projects
+>>>>>>> a872234451bb71703b880b5b9248540650549d32
